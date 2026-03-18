@@ -61,11 +61,11 @@ def init_routes(app):
             session['user_id'] = user.id
             session['username'] = user.username
             return redirect(url_for('home'))
-        
-        flash("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", "danger")
-        return redirect(url_for('login'))
-
-    
+        else:
+           
+            flash("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", "danger")
+            return redirect(url_for('login')) 
+            
      return render_template('login.html')
    
     @app.route('/logout')
