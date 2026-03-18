@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="text-align: center; margin-bottom: 30px;">🖥️ รายการสินค้าคอมพิวเตอร์</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+    {% for p in parts %}
+    <div class="card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); padding: 15px;">
+        <div style="height: 180px; display: flex; align-items: center; justify-content: center; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px;">
+            {% if p.image_url %}
+                <img src="{{ p.image_url }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            {% else %}
+                <div style="color: #ccc;">ไม่มีรูปภาพ</div>
+            {% endif %}
+        </div>
+        
+        <h3 style="margin: 5px 0;">{{ p.name }}</h3>
+        <p style="color: #666; font-size: 0.9rem;">แบรนด์: {{ p.brand }}</p>
+        <p style="color: #28a745; font-weight: bold; font-size: 1.2rem;">฿{{ "{:,.0f}".format(p.price) }}</p>
+        
+        <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <a href="{{ url_for('edit_part', id=p.id) }}" style="flex: 1; text-align: center; padding: 8px; background: #007bff; color: white; border-radius: 5px; text-decoration: none;">แก้ไข</a>
+            <a href="{{ url_for('delete_part', id=p.id) }}" style="flex: 1; text-align: center; padding: 8px; background: #dc3545; color: white; border-radius: 5px; text-decoration: none;" onclick="return confirm('ยืนยันการลบ?')">ลบ</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

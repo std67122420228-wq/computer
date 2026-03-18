@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 100%; max-width: 400px;">
+        <h2 style="text-align: center; color: #333; margin-bottom: 20px;">สมัครสมาชิก</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div style="padding: 10px; margin-bottom: 15px; border-radius: 5px; background: #f8d7da; color: #721c24; text-align: center;">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; color: #000;">Username</label>
+                <input type="text" name="username" style="width: 100%; padding: 10px; border: 1px solid #000; border-radius: 5px; color: #000;" required>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; color: #000;">Email</label>
+                <input type="email" name="email" style="width: 100%; padding: 10px; border: 1px solid #000; border-radius: 5px; color: #000;" required>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; color: #000;">Password</label>
+                <input type="password" name="password" style="width: 100%; padding: 10px; border: 1px solid #000; border-radius: 5px; color: #000;" required>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: bold; color: #000;">Confirm Password</label>
+                <input type="password" name="confirm_password" style="width: 100%; padding: 10px; border: 1px solid #000; border-radius: 5px; color: #000;" required>
+            </div>
+            <button type="submit" style="width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">ยืนยันสมัครสมาชิก</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

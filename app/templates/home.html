@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="text-align: center; margin: 30px 0;">
+    {% if search_query %}
+        <h2 style="color: #333;">ผลการค้นหาสำหรับ: "{{ search_query }}"</h2>
+        <p><a href="{{ url_for('home') }}" style="color: #007bff; text-decoration: none;">← แสดงสินค้าทั้งหมด</a></p>
+    {% else %}
+        <h2 style="color: #333; font-weight: bold;">🖥️ รายการสินค้าคอมพิวเตอร์</h2>
+    {% endif %}
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 20px;">
+    {% for p in parts %}
+    <div class="card" style="background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; padding: 15px; transition: 0.3s;">
+        
+        <div style="height: 200px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; border-radius: 10px; overflow: hidden; margin-bottom: 15px;">
+            {% if p.image_url and p.image_url != 'None' %}
+                <img src="{{ p.image_url }}" alt="{{ p.name }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            {% else %}
+                <img src="https://via.placeholder.com/200x200?text=No+Image" alt="no-image" style="opacity: 0.5;">
+            {% endif %}
+        </div>
+
+        <h3 style="margin: 0 0 5px 0; font-size: 1.2rem; color: #333;">{{ p.name }}</h3>
+        <p style="color: #888; margin: 0; font-size: 0.9rem;">แบรนด์: {{ p.brand }}</p>
+        <p style="color: #28a745; font-weight: bold; font-size: 1.4rem; margin: 10px 0;">฿{{ "{:,.0f}".format(p.price) }}</p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+            <span style="background: #e7f3ff; color: #007bff; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">พร้อมจำหน่าย</span>
+            
+            {% if session.get('user_id') == p.user_id %}
+                <a href="{{ url_for('edit_part', id=p.id) }}" style="text-decoration: none; color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-edit"></i> แก้ไข
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: 50px; color: #999;">
+        <p>ไม่พบสินค้าที่คุณกำลังมองหา</p>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+</style>
+
+{% endblock %}

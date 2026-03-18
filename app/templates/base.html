@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ComputerStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6;">
+    <nav style="background: #222; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; color: white;">
+        <div style="font-size: 1.5rem; font-weight: bold;">ComputerStore</div>
+        
+        <form action="{{ url_for('search') }}" method="GET" style="margin: 0; display: flex; gap: 5px;">
+            <input type="text" name="q" placeholder="ค้นหาสินค้า..." 
+                   style="padding: 8px 15px; width: 250px; border-radius: 20px; border: none; outline: none;">
+            <button type="submit" style="background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer;">
+                <i class="fas fa-search"></i> ค้นหา
+            </button>
+        </form>
+
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="{{ url_for('home') }}" style="color: white; text-decoration: none;">หน้าหลัก</a>
+            {% if session['user_id'] %}
+                <a href="{{ url_for('add_part') }}" style="color: white; text-decoration: none;">เพิ่มข้อมูล</a>
+                <a href="{{ url_for('list_parts') }}" style="color: white; text-decoration: none;">รายการทั้งหมด</a>
+                <a href="{{ url_for('change_password') }}" style="color: #ffc107; text-decoration: none;">🔑 เปลี่ยนรหัสผ่าน</a>
+                <a href="{{ url_for('logout') }}" style="background: #dc3545; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none;">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" style="background: #007bff; color: white; padding: 8px 20px; border-radius: 5px; text-decoration: none;">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px; max-width: 1200px; margin: 0 auto;">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>
